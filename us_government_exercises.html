@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>U.S. Government — Field Exercises</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0B2E4F;
+    --navy-deep:#082238;
+    --line:#6FA8C9;
+    --line-soft:rgba(111,168,201,0.28);
+    --paper:#EFF3F6;
+    --paper-dim:#E2E9EE;
+    --ink:#102A3D;
+    --ink-soft:#4A6275;
+    --gold:#C9A227;
+    --green:#2F6B45;
+    --green-soft:#E4EFE7;
+    --red:#A23B2E;
+    --red-soft:#F6E4E1;
+    --font-display:'Big Shoulders Display',sans-serif;
+    --font-body:'Source Sans 3',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--navy);
+    background-image:
+      linear-gradient(var(--line-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size: 28px 28px;
+    font-family:var(--font-body);
+    color:var(--ink);
+    padding:0 0 60px 0;
+  }
+
+  .sr-only{
+    position:absolute; width:1px; height:1px; overflow:hidden;
+    clip:rect(0,0,0,0); white-space:nowrap;
+  }
+
+  /* ===== HEADER / TITLE BLOCK ===== */
+  .titleblock{
+    max-width:1080px;
+    margin:0 auto;
+    padding:32px 24px 18px;
+    color:var(--paper);
+  }
+  .titleblock .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--line);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .titleblock .eyebrow .dot{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 0 3px rgba(201,162,39,0.25);
+  }
+  .titleblock h1{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:clamp(34px,5.4vw,56px);
+    letter-spacing:.01em;
+    text-transform:uppercase;
+    margin:0 0 8px 0;
+    line-height:1.02;
+  }
+  .titleblock p.sub{
+    font-size:15px;
+    color:#C9D9E4;
+    max-width:560px;
+    line-height:1.5;
+    margin:0 0 18px 0;
+  }
+
+  .meta-strip{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0;
+    border-top:1px solid var(--line-soft);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .meta-cell{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:#9FBFD3;
+    padding:10px 18px;
+    border-right:1px solid var(--line-soft);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+  }
+  .meta-cell b{
+    display:block;
+    color:var(--paper);
+    font-size:14px;
+    margin-top:3px;
+    letter-spacing:0;
+  }
+  .meta-cell:last-child{border-right:none;}
+
+  /* ===== SCORE STAMP ===== */
+  .scorebar{
+    max-width:1080px;
+    margin:18px auto 0;
+    padding:0 24px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .scorebar .track{
+    flex:1;
+    height:10px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid var(--line-soft);
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .scorebar .fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--line),var(--gold));
+    transition:width .5s ease;
+  }
+  .scorebar .readout{
+    font-family:var(--font-mono);
+    color:var(--paper);
+    font-size:13px;
+    white-space:nowrap;
+  }
+  .scorebar .readout b{color:var(--gold);}
+
+  /* ===== LAYOUT ===== */
+  .sheets{
+    max-width:1080px;
+    margin:30px auto 0;
+    padding:0 24px;
+    display:flex;
+    flex-direction:column;
+    gap:28px;
+  }
+
+  .sheet{
+    background:var(--paper);
+    border:1px solid var(--line-soft);
+    position:relative;
+    box-shadow:0 18px 40px -20px rgba(0,0,0,0.5);
+  }
+  .sheet::before{
+    content:"";
+    position:absolute; inset:8px;
+    border:1px solid rgba(16,42,61,0.12);
+    pointer-events:none;
+  }
+  .sheet-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    padding:22px 26px 14px;
+    border-bottom:1px solid rgba(16,42,61,0.12);
+  }
+  .sheet-head h2{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:26px;
+    text-transform:uppercase;
+    letter-spacing:.01em;
+    margin:0 0 4px;
+    color:var(--navy);
+  }
+  .sheet-head p{
+    margin:0;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    max-width:520px;
+  }
+  .sheet-tag{
+    font-family:var(--font-mono);
+    font-size:11px;
+    text-align:right;
+    color:var(--ink-soft);
+    border:1px solid rgba(16,42,61,0.18);
+    padding:6px 10px;
+    line-height:1.5;
+    white-space:nowrap;
+  }
+  .sheet-tag b{display:block;color:var(--navy);font-size:13px;}
+  .sheet-body{padding:22px 26px 26px;}
+
+  /* ===== MULTIPLE CHOICE ===== */
+  .mc-q{
+    margin-bottom:18px;
+    padding-bottom:16px;
+    border-bottom:1px dashed rgba(16,42,61,0.18);
+  }
+  .mc-q:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .mc-q .qnum{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .mc-q .qtext{
+    font-weight:600;
+    font-size:15.5px;
+    margin-bottom:10px;
+  }
+  .mc-options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+  @media(max-width:560px){.mc-options{grid-template-columns:1fr;}}
+  .mc-opt{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    border:1px solid rgba(16,42,61,0.25);
+    border-radius:3px;
+    padding:9px 12px;
+    cursor:pointer;
+    font-size:14px;
+    background:#fff;
+    transition:border-color .15s, background .15s;
+  }
+  .mc-opt:hover{border-color:var(--navy);}
+  .mc-opt input{accent-color:var(--navy);}
+  .mc-opt.correct{
+    background:var(--green-soft);
+    border-color:var(--green);
+  }
+  .mc-opt.incorrect{
+    background:var(--red-soft);
+    border-color:var(--red);
+  }
+  .mc-feedback{
+    font-family:var(--font-mono);
+    font-size:12px;
+    margin-top:8px;
+    min-height:16px;
+  }
+  .mc-feedback.ok{color:var(--green);}
+  .mc-feedback.no{color:var(--red);}
+
+  /* ===== MATCHING ===== */
+  .match-row{
+    display:grid;
+    grid-template-columns:1fr 200px;
+    gap:14px;
+    align-items:center;
+    padding:10px 0;
+    border-bottom:1px dashed rgba(16,42,61,0.18);
+  }
+  .match-row:last-child{border-bottom:none;}
+  .match-row .stmt{font-size:14.5px;}
+  .match-row select{
+    width:100%;
+    font-family:var(--font-body);
+    font-size:13.5px;
+    padding:8px 10px;
+    border:1px solid rgba(16,42,61,0.3);
+    border-radius:3px;
+    background:#fff;
+    color:var(--ink);
+  }
+  .match-row select.correct{border-color:var(--green);background:var(--green-soft);}
+  .match-row select.incorrect{border-color:var(--red);background:var(--red-soft);}
+
+  /* ===== CLOZE ===== */
+  .cloze{
+    font-size:15.5px;
+    line-height:2.1;
+  }
+  .cloze input{
+    width:118px;
+    font-family:var(--font-mono);
+    font-size:13.5px;
+    padding:5px 8px;
+    border:none;
+    border-bottom:2px solid var(--navy);
+    background:transparent;
+    text-align:center;
+    color:var(--navy);
+    font-weight:600;
+  }
+  .cloze input.correct{border-bottom-color:var(--green);color:var(--green);}
+  .cloze input.incorrect{border-bottom-color:var(--red);color:var(--red);}
+  .cloze input:focus{outline:none;background:rgba(111,168,201,0.12);}
+
+  /* ===== TRUE / FALSE ===== */
+  .tf-list{display:flex;flex-direction:column;gap:10px;}
+  .tf-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:14px;
+    border:1px solid rgba(16,42,61,0.18);
+    border-radius:3px;
+    padding:12px 16px;
+    background:#fff;
+  }
+  .tf-row .stmt{font-size:14.5px;flex:1;}
+  .tf-btns{display:flex;gap:6px;flex-shrink:0;}
+  .tf-btn{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    padding:7px 14px;
+    border:1px solid rgba(16,42,61,0.35);
+    background:#fff;
+    cursor:pointer;
+    border-radius:2px;
+    color:var(--ink);
+  }
+  .tf-btn:hover{border-color:var(--navy);}
+  .tf-row.answered .tf-btn{opacity:.45;cursor:default;}
+  .tf-row.answered .tf-btn.chosen{opacity:1;}
+  .tf-row.answered .tf-btn.chosen.right{background:var(--green-soft);border-color:var(--green);color:var(--green);}
+  .tf-row.answered .tf-btn.chosen.wrong{background:var(--red-soft);border-color:var(--red);color:var(--red);}
+  .tf-row .truth{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--ink-soft);
+    width:160px;
+    text-align:right;
+    flex-shrink:0;
+  }
+
+  /* ===== CHECK BUTTON ===== */
+  .check-btn{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    background:var(--navy);
+    color:var(--paper);
+    border:none;
+    padding:10px 20px;
+    border-radius:2px;
+    cursor:pointer;
+    margin-top:16px;
+  }
+  .check-btn:hover{background:var(--navy-deep);}
+
+  /* ===== STAMP ===== */
+  .stamp-wrap{
+    max-width:1080px;
+    margin:10px auto 0;
+    padding:0 24px;
+    display:flex;
+    justify-content:center;
+  }
+  .stamp{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--gold);
+    border:3px solid var(--gold);
+    padding:10px 26px;
+    border-radius:4px;
+    transform:rotate(-3deg);
+    opacity:0;
+    transition:opacity .4s ease;
+    pointer-events:none;
+    background:rgba(201,162,39,0.07);
+  }
+  .stamp.show{opacity:1;}
+
+  footer{
+    max-width:1080px;
+    margin:20px auto 0;
+    padding:0 24px;
+    color:#7C99AC;
+    font-family:var(--font-mono);
+    font-size:11px;
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<div class="titleblock">
+  <div class="eyebrow"><span class="dot"></span>SHEET 01 — CIVICS DEPARTMENT</div>
+  <h1>The U.S. Government, Up Close</h1>
+  <p class="sub">Four short drills on the people, the branches, and the system of checks and balances. Work through each sheet — your running score is tracked at the top.</p>
+  <div class="meta-strip">
+    <div class="meta-cell">Drawn for<b>ESL · Upper Secondary</b></div>
+    <div class="meta-cell">Subject<b>Political System (USA)</b></div>
+    <div class="meta-cell">Sections<b>4</b></div>
+    <div class="meta-cell">Scale<b>1 fact : 1 point</b></div>
+  </div>
+</div>
+
+<div class="scorebar">
+  <div class="track"><div class="fill" id="scoreFill"></div></div>
+  <div class="readout">SCORE <b id="scoreReadout">0 / 0</b></div>
+</div>
+
+<div class="sheets">
+
+  <!-- SECTION A: MULTIPLE CHOICE -->
+  <section class="sheet" id="sheetA">
+    <div class="sheet-head">
+      <div>
+        <h2>A — Know the Numbers</h2>
+        <p>Pick the correct answer. Click an option to lock it in.</p>
+      </div>
+      <div class="sheet-tag">DRILL<b>Multiple Choice</b></div>
+    </div>
+    <div class="sheet-body" id="mcContainer"></div>
+  </section>
+
+  <!-- SECTION B: MATCHING -->
+  <section class="sheet" id="sheetB">
+    <div class="sheet-head">
+      <div>
+        <h2>B — Which Branch Does This?</h2>
+        <p>Choose Legislative, Judicial, or Executive for each power or job.</p>
+      </div>
+      <div class="sheet-tag">DRILL<b>Branch Matching</b></div>
+    </div>
+    <div class="sheet-body">
+      <div id="matchContainer"></div>
+      <button class="check-btn" id="checkMatch">Check matches</button>
+    </div>
+  </section>
+
+  <!-- SECTION C: CLOZE -->
+  <section class="sheet" id="sheetC">
+    <div class="sheet-head">
+      <div>
+        <h2>C — Fill In the Gaps</h2>
+        <p>Complete the summary of the U.S. system of government. One word per gap.</p>
+      </div>
+      <div class="sheet-tag">DRILL<b>Cloze Text</b></div>
+    </div>
+    <div class="sheet-body">
+      <div class="cloze" id="clozeContainer"></div>
+      <button class="check-btn" id="checkCloze">Check answers</button>
+    </div>
+  </section>
+
+  <!-- SECTION D: TRUE/FALSE -->
+  <section class="sheet" id="sheetD">
+    <div class="sheet-head">
+      <div>
+        <h2>D — True or False</h2>
+        <p>Click your answer for each statement.</p>
+      </div>
+      <div class="sheet-tag">DRILL<b>Rapid Round</b></div>
+    </div>
+    <div class="sheet-body">
+      <div class="tf-list" id="tfContainer"></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="stamp-wrap"><div class="stamp" id="stamp">Approved — Well Done</div></div>
+
+<footer>END OF SHEET — U.S. GOVERNMENT FIELD EXERCISES</footer>
+
+<script>
+/* ================= STATE ================= */
+let totalPossible = 0;
+let totalScored = 0;
+const earned = { mc:new Set(), match:new Set(), cloze:new Set(), tf:new Set() };
+
+function recalcTotal(){
+  totalPossible = mcData.length + matchData.length + clozeBlanks.length + tfData.length;
+  totalScored = earned.mc.size + earned.match.size + earned.cloze.size + earned.tf.size;
+  document.getElementById('scoreReadout').innerHTML = totalScored + ' / ' + totalPossible;
+  const pct = totalPossible ? (totalScored/totalPossible*100) : 0;
+  document.getElementById('scoreFill').style.width = pct + '%';
+  const stamp = document.getElementById('stamp');
+  if(totalPossible && totalScored === totalPossible){
+    stamp.classList.add('show');
+  } else {
+    stamp.classList.remove('show');
+  }
+}
+
+/* ================= A: MULTIPLE CHOICE ================= */
+const mcData = [
+  {q:"How many voting members does the House of Representatives have?", opts:["100","435","50","535"], a:1},
+  {q:"How many senators represent each state, regardless of population?", opts:["One","Two","Four","It depends on population"], a:1},
+  {q:"How long is one term for a U.S. Senator?", opts:["2 years","4 years","6 years","10 years"], a:2},
+  {q:"How long is one term for a member of the House of Representatives?", opts:["2 years","4 years","6 years","8 years"], a:0},
+  {q:"How many justices currently sit on the Supreme Court?", opts:["Seven","Nine","Eleven","Thirteen"], a:1},
+  {q:"How are Supreme Court justices chosen to serve?", opts:["Elected every 4 years","Appointed for a 10-year term","Appointed for life","Elected by their state"], a:2},
+  {q:"How many executive departments make up the Cabinet?", opts:["10","12","15","20"], a:2},
+  {q:"What majority does Congress need to override a presidential veto?", opts:["Simple majority","Two-thirds majority","Three-fifths majority","Unanimous vote"], a:1},
+  {q:"How often do Americans vote in a presidential election?", opts:["Every 2 years","Every 4 years","Every 6 years","Every 8 years"], a:1},
+  {q:"Who officially elects the U.S. President?", opts:["The people, directly","The Senate","The Electoral College","The Supreme Court"], a:2},
+];
+
+function buildMC(){
+  const root = document.getElementById('mcContainer');
+  mcData.forEach((item, qi) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'mc-q';
+    wrap.innerHTML = `
+      <div class="qnum">Q${qi+1}</div>
+      <div class="qtext">${item.q}</div>
+      <div class="mc-options"></div>
+      <div class="mc-feedback" id="mcfb-${qi}"></div>
+    `;
+    const optsRoot = wrap.querySelector('.mc-options');
+    item.opts.forEach((opt, oi) => {
+      const label = document.createElement('label');
+      label.className = 'mc-opt';
+      label.innerHTML = `<input type="radio" name="mc-${qi}" value="${oi}"><span>${opt}</span>`;
+      label.addEventListener('click', () => handleMC(qi, oi));
+      optsRoot.appendChild(label);
+    });
+    root.appendChild(wrap);
+  });
+}
+
+function handleMC(qi, oi){
+  const wrap = document.querySelectorAll('.mc-q')[qi];
+  if(wrap.dataset.locked) return;
+  wrap.dataset.locked = "1";
+  const opts = wrap.querySelectorAll('.mc-opt');
+  const fb = document.getElementById('mcfb-'+qi);
+  const correct = mcData[qi].a;
+  opts.forEach((el, idx) => {
+    el.querySelector('input').disabled = true;
+    if(idx === correct) el.classList.add('correct');
+    else if(idx === oi) el.classList.add('incorrect');
+  });
+  if(oi === correct){
+    fb.textContent = "Correct.";
+    fb.className = 'mc-feedback ok';
+    earned.mc.add(qi);
+  } else {
+    fb.textContent = "Not quite — correct answer highlighted above.";
+    fb.className = 'mc-feedback no';
+  }
+  recalcTotal();
+}
+
+/* ================= B: MATCHING ================= */
+const matchData = [
+  {stmt:"Makes the laws", a:"Legislative"},
+  {stmt:"Evaluates laws and checks if they follow the constitution", a:"Judicial"},
+  {stmt:"Carries out the laws", a:"Executive"},
+  {stmt:"Can declare a law or executive action unconstitutional", a:"Judicial"},
+  {stmt:"Can sign or veto bills passed by Congress", a:"Executive"},
+  {stmt:"Can impeach the president", a:"Legislative"},
+  {stmt:"Can confirm presidential appointments, e.g. Supreme Court judges", a:"Legislative"},
+  {stmt:"Nominates Supreme Court judges", a:"Executive"},
+  {stmt:"Can override a presidential veto with a two-thirds majority", a:"Legislative"},
+  {stmt:"Makes treaties with foreign governments", a:"Executive"},
+];
+const branches = ["Legislative","Judicial","Executive"];
+
+function buildMatch(){
+  const root = document.getElementById('matchContainer');
+  matchData.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'match-row';
+    const select = document.createElement('select');
+    select.id = 'match-'+i;
+    select.innerHTML = `<option value="">— choose branch —</option>` +
+      branches.map(b => `<option value="${b}">${b}</option>`).join('');
+    row.innerHTML = `<div class="stmt">${item.stmt}</div>`;
+    row.appendChild(select);
+    root.appendChild(row);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('checkMatch').addEventListener('click', () => {
+    matchData.forEach((item, i) => {
+      const sel = document.getElementById('match-'+i);
+      sel.classList.remove('correct','incorrect');
+      if(!sel.value) return;
+      if(sel.value === item.a){
+        sel.classList.add('correct');
+        earned.match.add(i);
+      } else {
+        sel.classList.add('incorrect');
+        earned.match.delete(i);
+      }
+    });
+    recalcTotal();
+  });
+});
+
+/* ================= C: CLOZE ================= */
+const clozeBlanks = ["legislative","judicial","executive","Senate","impeach","treaties","nine","veto","majority"];
+const clozeTemplate = [
+  "The political system of the United States rests on a separation of powers among three branches: the ",
+  "__0__", ", the ", "__1__", " and the ", "__2__", ". Congress, made up of the House of Representatives and the ",
+  "__3__", ", makes the laws. The House of Representatives can ", "__4__",
+  " the president, and the Senate can confirm appointments or approve ", "__5__",
+  ". The Supreme Court, which has ", "__6__", " justices, can declare laws unconstitutional. The President can ",
+  "__7__", " bills, but Congress can override this decision with a two-thirds ", "__8__",
+  ". This system of checks and balances makes sure that no single branch has too much power."
+];
+
+function buildCloze(){
+  const root = document.getElementById('clozeContainer');
+  let html = "";
+  clozeTemplate.forEach(part => {
+    const m = part.match(/^__(\d+)__$/);
+    if(m){
+      const idx = m[1];
+      html += `<input type="text" id="cloze-${idx}" data-idx="${idx}" autocomplete="off" aria-label="blank ${parseInt(idx)+1}">`;
+    } else {
+      html += part;
+    }
+  });
+  root.innerHTML = html;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('checkCloze').addEventListener('click', () => {
+    clozeBlanks.forEach((answer, i) => {
+      const input = document.getElementById('cloze-'+i);
+      input.classList.remove('correct','incorrect');
+      const val = input.value.trim().toLowerCase();
+      if(!val) return;
+      if(val === answer.toLowerCase()){
+        input.classList.add('correct');
+        earned.cloze.add(i);
+      } else {
+        input.classList.add('incorrect');
+        earned.cloze.delete(i);
+      }
+    });
+    recalcTotal();
+  });
+});
+
+/* ================= D: TRUE/FALSE ================= */
+const tfData = [
+  {stmt:"The Senate has 50 members.", val:false},
+  {stmt:"Each state elects exactly two senators.", val:true},
+  {stmt:"Supreme Court justices are elected directly by the people.", val:false},
+  {stmt:"The House of Representatives can impeach the president.", val:true},
+  {stmt:"Americans vote directly for the president.", val:false},
+  {stmt:"The Cabinet includes the heads of 15 executive departments.", val:true},
+  {stmt:"Congress can override a presidential veto with a simple majority.", val:false},
+  {stmt:"A U.S. Senator serves a six-year term.", val:true},
+];
+
+function buildTF(){
+  const root = document.getElementById('tfContainer');
+  tfData.forEach((item, i) => {
+    const row = document.createElement('div');
+    row.className = 'tf-row';
+    row.id = 'tf-'+i;
+    row.innerHTML = `
+      <div class="stmt">${item.stmt}</div>
+      <div class="tf-btns">
+        <button class="tf-btn" data-val="true">True</button>
+        <button class="tf-btn" data-val="false">False</button>
+      </div>
+    `;
+    row.querySelectorAll('.tf-btn').forEach(btn => {
+      btn.addEventListener('click', () => handleTF(i, btn.dataset.val === 'true'));
+    });
+    root.appendChild(row);
+  });
+}
+
+function handleTF(i, chosenVal){
+  const row = document.getElementById('tf-'+i);
+  if(row.classList.contains('answered')) return;
+  row.classList.add('answered');
+  const correct = tfData[i].val;
+  row.querySelectorAll('.tf-btn').forEach(btn => {
+    const btnVal = btn.dataset.val === 'true';
+    if(btnVal === chosenVal){
+      btn.classList.add('chosen', btnVal === correct ? 'right' : 'wrong');
+    }
+  });
+  if(chosenVal === correct) earned.tf.add(i);
+  recalcTotal();
+}
+
+/* ================= INIT ================= */
+buildMC();
+buildMatch();
+buildCloze();
+buildTF();
+recalcTotal();
+</script>
+
+</body>
+</html>
